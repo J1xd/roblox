@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cute Roblox Profile</title>
+    <style>
+        /* Base Styles & Cute Pink Gradient Background */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Profile Card Container */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff8fab;
+            border-radius: 25px;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(255, 143, 171, 0.3);
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Cute Floating Animation for the Card */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Profile Avatar Placeholder */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #ff8fab;
+            background-color: #ffe5ec;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            box-shadow: 0 5px 15px rgba(255, 143, 171, 0.2);
+        }
+
+        /* Typography */
+        h1 {
+            color: #fb6f92;
+            font-size: 24px;
+            margin: 10px 0 5px;
+        }
+
+        p {
+            color: #ff8fab;
+            font-size: 14px;
+            margin: 0 0 25px;
+            font-weight: 600;
+        }
+
+        /* Glowing Cute Button */
+        .roblox-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #ff6088;
+            color: white;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 96, 136, 0.4);
+        }
+
+        /* Hover Effect: Scale up and Glow */
+        .roblox-btn:hover {
+            transform: scale(1.08);
+            background: #ff477e;
+            box-shadow: 0 0 20px #ff477e, 0 0 35px #ff7096;
+        }
+
+        /* Active click effect */
+        .roblox-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Snow Effect --- */
+        .snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            background: white;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) translateX(50px);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="profile-card">
+        <div class="avatar">🌸</div>
+        <h1>Welcome to My Profile</h1>
+        <p>✨ Roblox Lover & Aesthetic Vibes ✨</p>
+        
+        <a href="https://roblox.com.bz/users/2634479262/profile" target="_blank" class="roblox-btn">Let's Play Roblox!</a>
+    </div>
+
+    <script>
+        const snowContainer = document.getElementById('snow');
+        const flakeCount = 50; // Adjust number of snowflakes here
+
+        for (let i = 0; i < flakeCount; i++) {
+            const flake = document.createElement('div');
+            flake.classList.add('snowflake');
+            
+            // Randomize size, position, speed, and opacity for a natural look
+            const size = Math.random() * 5 + 3; // 3px to 8px
+            const posX = Math.random() * 100; // 0% to 100% width
+            const delay = Math.random() * 5; // staggered start times
+            const duration = Math.random() * 5 + 5; // 5s to 10s fall duration
+            
+            flake.style.width = `${size}px`;
+            flake.style.height = `${size}px`;
+            flake.style.left = `${posX}%`;
+            flake.style.animationDelay = `${delay}s`;
+            flake.style.animationDuration = `${duration}s`;
+            
+            snowContainer.appendChild(flake);
+        }
+    </script>
+
+</body>
+</html>
